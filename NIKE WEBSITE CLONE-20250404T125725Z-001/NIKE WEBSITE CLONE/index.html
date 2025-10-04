@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIKE</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="media 1.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    /* Navbar specific styles */
+    body {
+      padding-top: 0;
+    }
+    
+    .navbar-nav {
+      display: flex;
+      flex-direction: row;
+      position: relative;
+    }
+    
+    .nav-item {
+      position: relative;
+      padding: 0 10px;
+    }
+    
+    .menu-link {
+      padding: 0.5rem 0;
+      display: block;
+      color: #333;
+      text-decoration: none;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    
+    .mega-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      min-width: 1000px;
+      max-width: 1200px;
+      z-index: 1000;
+      display: none;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-top: 1px solid #eee;
+      padding: 20px;
+      margin-top: 10px;
+    }
+    
+    .nav-item:hover .mega-menu {
+      display: block;
+    }
+    
+    .category-item {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 5px 0;
+      display: block;
+    }
+    
+    .category-item:hover {
+      color: #000;
+      text-decoration: underline;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+    
+    /* Custom navbar styles */
+    .custom-navbar {
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 10px 0;
+    }
+    
+    /* Remove responsive behavior */
+    .navbar-toggler {
+      display: none;
+    }
+    
+    .navbar-collapse {
+      display: block !important;
+    }
+    
+    /* Fix navbar container */
+    .navbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Center the mega menu */
+    .mega-menu-container {
+      position: relative;
+    }
+    
+    .mega-menu-wrapper {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      min-width: 1000px;
+      max-width: 1200px;
+    }
+    
+    /* Grid styling for mega menu */
+    .mega-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    
+    /* Product card styling */
+    .mega-menu-product-card {
+      background: #f8f8f8;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .mega-menu-product-card:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Search bar styling */
+    .navbar-search {
+      position: relative;
+      margin-right: 15px;
+    }
+    
+    .navbar-search input {
+      border-radius: 20px;
+      border: 1px solid #ddd;
+      padding: 8px 15px;
+      width: 200px;
+      font-size: 0.9rem;
+    }
+    
+    .navbar-search input:focus {
+      outline: none;
+      border-color: #000;
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+    }
+    
+    /* Icons styling */
+    .navbar-icons {
+      display: flex;
+      align-items: center;
+    }
+    
+    .navbar-icon {
+      margin-left: 15px;
+      color: #333;
+      font-size: 1.2rem;
+      position: relative;
+    }
+    
+    .navbar-icon .badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #000;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+    
+    /* Top navbar styling */
+    .top-navbar {
+      background-color: #f5f5f5;
+      padding: 5px 0;
+      font-size: 0.85rem;
+    }
+    
+    .top-navbar-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .top-navbar-links a {
+      color: #666;
+      margin-left: 15px;
+      text-decoration: none;
+    }
+    
+    .top-navbar-links a:hover {
+      color: #000;
+      text-decoration: underline;
+    }
+    
+    /* Responsive styles */
+    @media (max-width: 1200px) {
+      .mega-menu {
+        min-width: 900px;
+        max-width: 1000px;
+      }
+      
+      .mega-menu-wrapper {
+        min-width: 900px;
+        max-width: 1000px;
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+      }
+      
+      .nav-item {
+        padding: 5px 0;
+        width: 100%;
+      }
+      
+      .mega-menu {
+        position: static;
+        min-width: 100%;
+        max-width: 100%;
+        box-shadow: none;
+        border: none;
+        padding: 10px 0;
+        margin-top: 0;
+      }
+      
+      .mega-menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+      
+      .navbar-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .navbar-search {
+        width: 100%;
+        margin: 10px 0;
+      }
+      
+      .navbar-search input {
+        width: 100%;
+      }
+      
+      .navbar-icons {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+      
+      .navbar-icon {
+        margin-left: 0;
+      }
+      
+      .cards {
+        flex-direction: column;
+      }
+      
+      .cards1, .cards2, .cards3 {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      
+      .classic {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .sport {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .f1 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .footer-one {
+        flex-direction: column;
+      }
+      
+      .footer-one > div {
+        margin-bottom: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .top-navbar-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .top-navbar-links {
+        margin-top: 5px;
+      }
+      
+      .top-navbar-links a {
+        margin-left: 0;
+        margin-right: 15px;
+      }
+      
+      .mega-menu-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .classic {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .sport {
+        grid-template-columns: 1fr;
+      }
+      
+      .f1 {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-container {
+        flex-direction: column;
+      }
+      
+      .footer-section {
+        margin-bottom: 20px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .classic {
+        grid-template-columns: 1fr;
+      }
+      
+      .spotlight img {
+        width: 100%;
+        height: auto;
+      }
+      
+      .text-one {
+        text-align: center;
+        padding: 15px;
+      }
+      
+      .card-body.text {
+        text-align: center;
+        padding: 15px;
+      }
+      
+      .latest, .jordan-shoe, .header-shop, .header-member {
+        text-align: center;
+        padding: 10px 0;
+      }
+      
+      .Trending-section {
+        text-align: center;
+        padding: 15px;
+      }
+      
+      .f3 {
+        text-align: center;
+      }
+      
+      .video-one video {
+        width: 100%;
+        height: auto;
+      }
+    }
+    
+    /* Additional responsive styles for existing elements */
+    .text-one {
+      text-align: center;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    
+    .video-one {
+      width: 100%;
+      overflow: hidden;
+    }
+    
+    .video-one video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .card-body.text {
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .latest {
+      text-align: center;
+      margin: 30px 0;
+      font-weight: bold;
+    }
+    
+    .cards {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 auto;
+      max-width: 1200px;
+      padding: 0 15px;
+    }
+    
+    .cards1, .cards2, .cards3 {
+      flex: 1;
+      margin: 0 10px;
+      position: relative;
+    }
+    
+    .cards1 img, .cards2 img, .cards3 img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .card2 {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+    }
+    
+    .jordan-shoe {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-weight: bold;
+    }
+    
+    .classic {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    .spotlight {
+      text-align: center;
+    }
+    
+    .spotlight img {
+      width: 100%;
+      height: auto;
+      max-height: 200px;
+      object-fit: contain;
+    }
+    
+    .trending {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-weight: bold;
+    }
+    
+    .Trending-section {
+      text-align: center;
+      padding: 30px;
+      background-color: #f5f5f5;
+    }
+    
+    .header-shop {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-weight: bold;
+    }
+    
+    .sport {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    .list {
+      position: relative;
+    }
+    
+    .list img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .ortho {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+    
+    .header-member {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-weight: bold;
+    }
+    
+    .f1 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    .f2 {
+      position: relative;
+    }
+    
+    .f2 img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .f3 {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+    }
+    
+    .footer-one {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 15px;
+    }
+    
+    .f4 {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .f4 li {
+      margin-bottom: 10px;
+    }
+    
+    footer {
+      background-color: #f5f5f5;
+      padding: 30px 0;
+    }
+    
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-section ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+    }
+    
+    .button {
+      background-color: #000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    
+    .button:hover {
+      background-color: #333;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top info bar -->
+  <nav class="top-navbar">
+    <div class="top-navbar-container">
+      <a href="#"><img src="images/logo1.webp" alt="" class="logo" height="30"></a>
+      <div class="top-navbar-links">
+        <a href="#">Find a store</a>
+        <a href="#">Help</a>
+        <a href="#">Join us</a>
+        <a href="file:///D:/NIKE%20WEBSITE%20CLONE/sign%20up.html#">Sign up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Navigation -->
+  <nav class="custom-navbar">
+    <div class="navbar-container">
+      <a href="#"><img src="images/logo2.jpg" alt="" height="70px" width="70px"></a>
+      
+      <div class="navbar-nav">
+        <!-- New & Featured -->
+        <div class="nav-item">
+          <a class="menu-link" href="#">New & Featured</a>
+          <div class="mega-menu">
+            <div class="mega-menu-grid">
+              <div style="grid-column: span 3;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">New Arrivals</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Shop All New</a></li>
+                      <li><a href="#" class="category-item">New Shoes</a></li>
+                      <li><a href="#" class="category-item">New Clothing</a></li>
+                      <li><a href="#" class="category-item">New Accessories</a></li>
+                      <li><a href="#" class="category-item">Member Exclusive</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Featured</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Best Sellers</a></li>
+                      <li><a href="#" class="category-item">Member Exclusive</a></li>
+                      <li><a href="#" class="category-item">SNKRS Launch Calendar</a></li>
+                      <li><a href="#" class="category-item">Sale</a></li>
+                      <li><a href="#" class="category-item">Customize with Nike By You</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Shop By Sport</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Running</a></li>
+                      <li><a href="#" class="category-item">Basketball</a></li>
+                      <li><a href="#" class="category-item">Soccer</a></li>
+                      <li><a href="#" class="category-item">Golf</a></li>
+                      <li><a href="#" class="category-item">Tennis</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div style="grid-column: span 2;">
+                <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Trending Now</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                  <div class="mega-menu-product-card">
+                    <img src="LEBRON+XXIII+PVD+EP.avif" alt="Product" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div style="padding: 10px;">
+                      <h4 style="font-size: 0.9rem; margin: 0;">Air Max 270</h4>
+                      <p style="font-size: 0.8rem; color: #666; margin: 5px 0 0;">Just In</p>
+                    </div>
+                  </div>
+                  <div class="mega-menu-product-card">
+                    <img src="NIKE+AVA+ROVER.avif" alt="Product" style="width: 100%; height: 120px; object-fit: cover;">
+                    <div style="padding: 10px;">
+                      <h4 style="font-size: 0.9rem; margin: 0;">Dri-FIT ADV</h4>
+                      <p style="font-size: 0.8rem; color: #666; margin: 5px 0 0;">New Collection</p>
+                    </div>
+                  </div>
+                </div>
+                <div style="background: #000; color: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                  <h4 style="font-size: 1rem; margin: 0 0 8px;">Join Nike Membership</h4>
+                  <p style="font-size: 0.85rem; margin: 0 0 10px;">Get free shipping & more benefits</p>
+                  <button style="background: white; color: black; border: none; padding: 8px 15px; border-radius: 4px; font-weight: 600; cursor: pointer;">Sign Up</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Men -->
+        <div class="nav-item">
+          <a class="menu-link" href="#">Men</a>
+          <div class="mega-menu">
+            <div class="mega-menu-grid">
+              <div style="grid-column: span 4;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Featured</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">New Arrivals</a></li>
+                      <li><a href="#" class="category-item">Best Sellers</a></li>
+                      <li><a href="#" class="category-item">Member Exclusive</a></li>
+                      <li><a href="#" class="category-item">Sale</a></li>
+                      <li><a href="#" class="category-item">SNKRS</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Shoes</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">All Shoes</a></li>
+                      <li><a href="#" class="category-item">Lifestyle</a></li>
+                      <li><a href="#" class="category-item">Running</a></li>
+                      <li><a href="#" class="category-item">Basketball</a></li>
+                      <li><a href="#" class="category-item">Jordan</a></li>
+                      <li><a href="#" class="category-item">Soccer</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Clothing</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">All Clothing</a></li>
+                      <li><a href="#" class="category-item">Tops & T-Shirts</a></li>
+                      <li><a href="#" class="category-item">Hoodies & Sweatshirts</a></li>
+                      <li><a href="#" class="category-item">Pants & Tights</a></li>
+                      <li><a href="#" class="category-item">Shorts</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Shop By Sport</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Running</a></li>
+                      <li><a href="#" class="category-item">Training & Gym</a></li>
+                      <li><a href="#" class="category-item">Basketball</a></li>
+                      <li><a href="#" class="category-item">Soccer</a></li>
+                      <li><a href="#" class="category-item">Golf</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div style="grid-column: span 1;">
+                <div style="background: #f8f8f8; border-radius: 8px; overflow: hidden;">
+                  <img src="NIKE+SB+DUNK+LOW+PRO+PRM.avif" alt="Men's Collection" style="width: 100%; height: 150px; object-fit: cover;">
+                  <div style="padding: 15px;">
+                    <h4 style="font-size: 1rem; margin: 0 0 8px;">Men's Essentials</h4>
+                    <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px;">Shop the latest styles</p>
+                    <a href="#" style="font-size: 0.9rem; font-weight: 600; text-decoration: none;">Shop Men's →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Women -->
+        <div class="nav-item">
+          <a class="menu-link" href="#">Women</a>
+          <div class="mega-menu">
+            <div class="mega-menu-grid">
+              <div style="grid-column: span 4;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Featured</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">New Arrivals</a></li>
+                      <li><a href="#" class="category-item">Best Sellers</a></li>
+                      <li><a href="#" class="category-item">Member Exclusive</a></li>
+                      <li><a href="#" class="category-item">Sale</a></li>
+                      <li><a href="#" class="category-item">Maternity</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Shoes</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">All Shoes</a></li>
+                      <li><a href="#" class="category-item">Lifestyle</a></li>
+                      <li><a href="#" class="category-item">Running</a></li>
+                      <li><a href="#" class="category-item">Training & Gym</a></li>
+                      <li><a href="#" class="category-item">Jordan</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Clothing</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">All Clothing</a></li>
+                      <li><a href="#" class="category-item">Sports Bras</a></li>
+                      <li><a href="#" class="category-item">Tops & T-Shirts</a></li>
+                      <li><a href="#" class="category-item">Hoodies & Sweatshirts</a></li>
+                      <li><a href="#" class="category-item">Leggings & Tights</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Shop By Sport</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Running</a></li>
+                      <li><a href="#" class="category-item">Training & Gym</a></li>
+                      <li><a href="#" class="category-item">Yoga</a></li>
+                      <li><a href="#" class="category-item">Tennis</a></li>
+                      <li><a href="#" class="category-item">Golf</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div style="grid-column: span 1;">
+                <div style="background: #f8f8f8; border-radius: 8px; overflow: hidden;">
+                  <img src="W+NIKE+DUNK+LOW.avif" alt="Women's Collection" style="width: 100%; height: 150px; object-fit: cover;">
+                  <div style="padding: 15px;">
+                    <h4 style="font-size: 1rem; margin: 0 0 8px;">Women's Collection</h4>
+                    <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px;">Discover new arrivals</p>
+                    <a href="#" style="font-size: 0.9rem; font-weight: 600; text-decoration: none;">Shop Women's →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kids -->
+        <div class="nav-item">
+          <a class="menu-link" href="#">Kids</a>
+          <div class="mega-menu">
+            <div class="mega-menu-grid">
+              <div style="grid-column: span 4;">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Featured</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">New Arrivals</a></li>
+                      <li><a href="#" class="category-item">Best Sellers</a></li>
+                      <li><a href="#" class="category-item">Member Exclusive</a></li>
+                      <li><a href="#" class="category-item">Sale</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Boys</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Shoes</a></li>
+                      <li><a href="#" class="category-item">Clothing</a></li>
+                      <li><a href="#" class="category-item">Accessories</a></li>
+                      <li><a href="#" class="category-item">Shop All Boys</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Girls</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Shoes</a></li>
+                      <li><a href="#" class="category-item">Clothing</a></li>
+                      <li><a href="#" class="category-item">Accessories</a></li>
+                      <li><a href="#" class="category-item">Shop All Girls</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Shop By Age</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Baby (0-24M)</a></li>
+                      <li><a href="#" class="category-item">Little Kids (2-7Y)</a></li>
+                      <li><a href="#" class="category-item">Big Kids (7-15Y)</a></li>
+                      <li><a href="#" class="category-item">Grade School</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div style="grid-column: span 1;">
+                <div style="background: #f8f8f8; border-radius: 8px; overflow: hidden;">
+                  <img src="NIKE+DUNK+LOW+x+LEGO+COL+GS.avif" alt="Kids Collection" style="width: 100%; height: 150px; object-fit: cover;">
+                  <div style="padding: 15px;">
+                    <h4 style="font-size: 1rem; margin: 0 0 8px;">Kids' Styles</h4>
+                    <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px;">Fun & functional gear</p>
+                    <a href="#" style="font-size: 0.9rem; font-weight: 600; text-decoration: none;">Shop Kids' →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sale -->
+        <div class="nav-item">
+          <a class="menu-link" href="#">Sale</a>
+          <div class="mega-menu">
+            <div class="mega-menu-grid">
+              <div style="grid-column: span 3;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Men's Sale</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Shoes</a></li>
+                      <li><a href="#" class="category-item">Clothing</a></li>
+                      <li><a href="#" class="category-item">Accessories</a></li>
+                      <li><a href="#" class="category-item">Shop All</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Women's Sale</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Shoes</a></li>
+                      <li><a href="#" class="category-item">Clothing</a></li>
+                      <li><a href="#" class="category-item">Accessories</a></li>
+                      <li><a href="#" class="category-item">Shop All</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm mb-3 uppercase" style="font-size: 0.9rem;">Kids' Sale</h3>
+                    <ul class="list-unstyled">
+                      <li><a href="#" class="category-item">Boys</a></li>
+                      <li><a href="#" class="category-item">Girls</a></li>
+                      <li><a href="#" class="category-item">Baby</a></li>
+                      <li><a href="#" class="category-item">Shop All</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div style="grid-column: span 2;">
+                <div style="background: #fff0f0; border: 1px solid #ffcccc; border-radius: 8px; padding: 20px;">
+                  <h3 style="font-size: 1.2rem; margin: 0 0 10px;">Up to 40% Off</h3>
+                  <p style="font-size: 0.9rem; color: #333; margin: 0 0 15px;">Limited time offer on select styles</p>
+                  <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 15px;">
+                    <div style="background: white; border-radius: 6px; padding: 10px; text-align: center;">
+                      <p style="font-size: 1.5rem; font-weight: bold; color: #d00; margin: 0;">-30%</p>
+                      <p style="font-size: 0.8rem; margin: 5px 0 0;">Running Shoes</p>
+                    </div>
+                    <div style="background: white; border-radius: 6px; padding: 10px; text-align: center;">
+                      <p style="font-size: 1.5rem; font-weight: bold; color: #d00; margin: 0;">-40%</p>
+                      <p style="font-size: 0.8rem; margin: 5px 0 0;">Training Gear</p>
+                    </div>
+                  </div>
+                  <button style="width: 100%; background: #d00; color: white; border: none; padding: 10px; border-radius: 4px; font-weight: 600; cursor: pointer;">Shop Sale</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="d-flex align-items-center">
+        <!-- Search -->
+        <div class="navbar-search">
+          <input type="text" placeholder="Search">
+        </div>
+
+        <!-- Icons -->
+        <div class="navbar-icons">
+          <a href="#" class="navbar-icon">
+            <i class="far fa-heart"></i>
+          </a>
+          <a href="#" class="navbar-icon">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="badge">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- text start  -->
+  <div class="text-one ">
+    <h3>New Style On Sale: Up To 40% off</h3>
+    <p>Shop All Our New Markdowns</p>
+  </div>
+
+  <!-- video part start -->
+
+  <div class="video-one">
+    <video autoplay muted loops src="images/video.mp4" controls="aria-hidden"></video>
+  </div>
+  <!-- text part   -->
+  <div class="card-body  text">
+    <h5 class="card-title para-title">ekdin pack</h5>
+    <h1>LET YOUR FIRE RUN.</h1>
+    <p class="card-text para">The pain's real. So is the reward.Push past the breaking point and turn burning passion
+      into speed with the Ekdin Pack</p>
+    <a href="#" class="btn button btn-primary ">Shop in app</a>
+  </div>
+  <!-- card start  -->
+  <h1 class="latest">The Latest</h1>
+  <div class="cards d-flex">
+    <div class="cards1 img-fluid ">
+      <img src="images/card1.png" alt="">
+      <div class="card2">
+        <h2>Gifts for Fitness</h2>
+        <a href="#" class="btn button btn-primary ">Shop in app</a>
+      </div>
+    </div>
+
+    <div class="cards2 img-fluid ">
+      <img src="images/card2.png" alt="">
+      <div class="card2">
+        <h2>Top of wishlists kicks</h2>
+        <a href="#" class="btn button btn-primary ">Shop in app</a>
+      </div>
+    </div>
+    <div class="cards3 img-fluid ">
+      <img src="images/card3.png  " alt="">
+      <div class="card2">
+        <h2>Gifts for kids</h2>
+        <a href="#" class="btn button btn-primary ">Shop in app</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- classic spotlight  -->
+  <h1 class="jordan-shoe">Classics spotlight</h1>
+  <div class="classic">
+    <div class="spotlight"><img src="images/shoe.png" alt="">
+      <h1 class="main">Killshot</h1>
+    </div>
+    <div class="spotlight"><img src="images/shoe2.png" alt="">
+      <h1 class="main">Dunk</h1>
+    </div>
+    <div class="spotlight"><img src="images/shoe3.png" alt="">
+      <h1 class="main">Air force 1</h1>
+    </div>
+    <div class="spotlight"><img src="images/shoe4.png" alt="">
+      <h1 class="main">Cortez</h1>
+    </div>
+    <div class="spotlight"><img src="images/shoe6.png" alt="">
+      <h1 class="main">Vomera</h1>
+    </div>
+    <div class="spotlight"><img src="images/shoe7.png" alt="">
+      <h1 class="main">V2k</h1>
+    </div>
+    <div class="spotlight"><img src="images/shoe8.png" alt="">
+      <h1 class="main">Vaporfly</h1>
+    </div>
+    <div class="spotlight"><img src="images/shoe9.png" alt="">
+      <h1 class="main">Peague41</h1>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="trending">Trending</h3>
+    <img src="images/trending img.jpg" class="img-fluid" alt="...">
+  </div>
+  <div class="Trending-section">
+    <h3>Men's Jordan plaid pack</h3>
+    <h1>FOR THE HOME TEAM</h1>
+    <P>Be fearless in bold new prints of the season</P>
+    <a href="#" class="btn button btn-primary ">Shop in app</a>
+  </div>
+
+  <!-- shop by sport -->
+
+  <h1 class="header-shop"> Shop By Sport</h1>
+  <div class="sport  img-fluid">
+    <div class="list"><img src="images/shop1.jpg" alt="" height="400px ">
+      <div class="ortho"> <a href="#" class="btn button btn-primary ">Running</a></div>
+    </div>
+    <div class="list"><img src="images/shop2.jpg" alt="" height="400px">
+      <div class="ortho"> <a href="#" class="btn button btn-primary ">Football</a></div>
+    </div>
+    <div class="list"><img src="images/shop3.jpg" alt="" height="400px">
+      <div class="ortho"> <a href="#" class="btn button btn-primary ">Basketball</a></div>
+    </div>
+    <div class="list"><img src="images/shop4.jpg" alt="" height="400px">
+      <div class="ortho"> <a href="#" class="btn button btn-primary "> gym</a></div>
+    </div>
+    <div class="list"><img src="images/shop5.jpg" alt="" height="400px">
+      <div class="ortho"> <a href="#" class="btn button btn-primary ">Tennis</a></div>
+    </div>
+    <div class="list"><img src="images/shop6.jpg" alt="" height="400px">
+      <div class="ortho"> <a href="#" class="btn button btn-primary ">Yoga</a></div>
+    </div>
+  </div>
+
+  <!-- Member Benefit  -->
+  <h1 class="header-member">Member Benefit</h1>
+  <div class="f1  ">
+    <div class="f2"><img src="images/pic1.jpg" alt="">
+      <div class="f3">
+        <h5>Member Product</h5>
+        <h4>Your Exclusive Access</h4>
+        <button type="button" class="btn btn-light">Shop</button>
+      </div>
+    </div>
+    <div class="f2"><img src="images/pic2.jpg" alt="">
+      <div class="f3">
+        <h5>Nike by you</h5>
+        <h4>Your Customisation Services</h4>
+        <button type="button" class="btn btn-light">Customiser</button>
+      </div>
+    </div>
+    <div class="f2"><img src="images/pic3.jpeg" alt="" height="749px">
+      <div class="f3">
+        <h5>Member Rewards</h5>
+        <h4>How We Say Thank You</h4>
+        <button type="button" class="btn btn-light">Celebrate</button>
+      </div>
+    </div>
+    <div class="f2"><img src="images/pic4.jpg" alt="">
+      <div class="f3">
+        <h5>Member Days</h5>
+        <h4>A Celebration of You</h4>
+        <button type="button" class="btn btn-light">Learn More</button>
+      </div>
+    </div>
+    <!-- <div class="f2"><img src="images/pic9.jpeg" alt="">
+        <div class="f3 ">
+          <h3>Sport & Wellness Apps</h3>
+          <h2>Movement Where You are</h2>
+          <button type="button" class="btn btn-light">Shop</button>
+        </div>
+      </div> -->
+    <div class="f2"><img src="images/pic6.jpg" alt="">
+      <div class="f3">
+        <h5>SNKRS</h3>
+          <H4>Yours Ultimate Sneaker Community</H4>
+          <button type="button" class="btn btn-light">Explore</button>
+      </div>
+    </div>
+  </div>
+  <!-- footer-one  -->
+  <div class="footer-one  d-flex">
+    <div>
+      <h1>Icon</h1>
+      <ul class="f4">
+        <li>Air force 1</li>
+
+
+        <li>Hurache</li>
+
+        <li>Air Max 90</li>
+
+        <li>Air Max 95</li>
+
+      </ul>
+    </div>
+
+    <div>
+      <h1>Shoe</h1>
+      <ul class="f4">
+        <li>All Shoe</li>
+        <li>Custom Shoe</li>
+        <li>Jordan Shoe</li>
+        <li>Running Shoe</li>
+
+      </ul>
+    </div>
+
+    <div>
+      <h1>Clothing</h1>
+      <ul class="f4">
+        <li>All Clothing</li>
+        <li>Modest Clothing</li>
+        <li>Hoodies & Pullover</li>
+        <li>Shirts & Tops</li>
+
+
+      </ul>
+    </div>
+
+    <div>
+      <h1>Kids</h1>
+      <ul class="f4">
+        <li>Infant & Toddler Shoe</li>
+        <li>Kids Shoe</li>
+        <li>Kids Jordan Shoe</li>
+        <li>Kids Basketball Shoe</li>
+
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Find A Store</a></li>
+          <li><a href="#">Become A Member</a></li>
+          <li><a href="#">Send Us Feedback</a></li>
+          <li><a href="#">Product Adivse</a></li>
+          <li><a href="#">Send Us Feedback</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#">Get Help</a></li>
+          <li><a href="#">Order Status</a></li>
+          <li><a href="#">Delivery</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Payment Options</a></li>
+          <li><a href="#">Contact Us On Nike.com Inquiries</a></li>
+          <li><a href="#">Contact Us On All Other Inquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About Nike</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Investors</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Report a Concern</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Nike, Inc. All rights reserved. <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+    </div>
+  </footer>
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

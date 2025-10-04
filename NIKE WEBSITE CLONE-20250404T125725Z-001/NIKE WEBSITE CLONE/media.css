@@ -1,0 +1,40 @@
+
+@media (max-width: 575.98px) {
+
+} 
+
+@media (max-width: 767.98px){ 
+        .menu {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .dropdown {
+          position: static;
+          box-shadow: none;
+          padding: 0;
+          display: none;
+        }
+        .menu li:hover .dropdown {
+          display: block;
+        }
+      }
+}
+    
+
+    
+ 
+
+
+@media (max-width: 991.98px) { 
+
+ }
+
+
+@media (max-width: 1199.98px) { 
+
+ }
+
+
+@media (max-width: 1399.98px) {
+
+}

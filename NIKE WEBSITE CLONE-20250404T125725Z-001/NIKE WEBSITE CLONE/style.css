@@ -1,0 +1,580 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+
+}
+
+.mega-menu {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) translateX(-50%);
+  transition: all 0.3s ease;
+  position: fixed;
+  left: 50%;
+  top: 6.5rem;
+  z-index: 40;
+}
+
+.nav-item:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) translateX(-50%);
+}
+
+.menu-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.menu-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #111;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover .menu-link::after {
+  width: 100%;
+}
+
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.category-item {
+  transition: all 0.2s ease;
+}
+
+.category-item:hover {
+  background-color: #f5f5f5;
+  padding-left: 1rem;
+}
+
+/* Hide mobile elements by default */
+.mobile-only {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+}
+
+.logo {
+  height: 40px;
+  width: 40px;
+}
+
+.nav {
+  margin-bottom: 200px;
+}
+
+.icon {
+  padding-right: 10px;
+}
+
+.navlist {
+  /* height: 100px; */
+  /* width: 100px; */
+  font-size: 10px;
+  background-color: white;
+  font-weight: bold;
+  color: black;
+}
+
+.img {
+  height: 100px;
+  width: 100px;
+
+
+}
+
+.spann {
+  font-size: 15px;
+  text-decoration: none;
+  color: black;
+}
+
+.search {
+  border-radius: 30px
+}
+
+.img-one img {
+  height: 50vh;
+  width: 100%;
+}
+
+
+.text-one {
+  text-align: center;
+  font-family: "Prompt", serif;
+}
+
+
+
+.text {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.text h1 {
+  font-size: 100px;
+  font-weight: bolder;
+}
+
+.para-title {
+  font-size: 25px;
+  text-transform: capitalize;
+  padding-top: 20px;
+
+}
+
+.para {
+  font-size: 20px;
+  text-transform: capitalize;
+
+
+}
+
+.button {
+  border-radius: 20px;
+  background-color: black;
+  border-color: black;
+}
+
+
+
+.navbar {
+  background-color: #fff;
+  padding: 1rem;
+  /* border-bottom: 1px solid #ddd; */
+  justify-content: center;
+}
+
+.menu {
+  display: flex;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  justify-content: center;
+}
+
+.menu li {
+  position: relative;
+  justify-content: center;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  display: block;
+}
+
+.menu a:hover {
+  border-bottom: 2px solid #000;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.menu li:hover .dropdown {
+  display: flex;
+  justify-content: space-between;
+}
+
+.dropdown-column {
+  flex: 1;
+  margin: 0 1rem;
+}
+
+.dropdown-column h4 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.dropdown-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.dropdown-column ul li a {
+  color: #555;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  display: block;
+}
+
+.dropdown-column ul li a:hover {
+  color: #000;
+}
+
+
+
+.cards {
+  justify-content: space-around;
+  border-radius: none;
+}
+
+.cards3 h2 a {
+  position: absolute;
+  top: 200px;
+}
+
+.cards1 h2 a {
+  margin-top: 50px;
+
+
+}
+
+.cards-content {
+  padding-bottom: 50px;
+}
+
+.Trending-section {
+  justify-content: center;
+  text-align: center;
+}
+
+.Trending-section h1 {
+  text-transform: bolder;
+  font-size: 90px;
+  font-family: "Anton SC", sans-serif;
+  color: black;
+}
+
+.Trending-section h3 {
+  padding-top: 60px;
+  font-size: 20px;
+
+}
+
+.Trending-section p {
+  font-size: 20px;
+}
+
+.video-one video {
+  width: 100%;
+  border: 20px solid transparent;
+  justify-content: center;
+  /* align-content: center; */
+  /* margin-left:600px; */
+}
+
+.navbar-two {
+  /* padding-top: 20px; */
+}
+
+.wrapper {
+  display: flex;
+  /* max-width: 120px; */
+  /* border: 2px solid #ddd; */
+  overflow: auto;
+  gap: 50px;
+  justify-content: space-between;
+  margin: 30px;
+}
+
+.wrapped::-webkit-scrollbar-button {
+  width: 100%;
+}
+
+.wrapped .item {
+  /* min-width: 110px; */
+  height: 110px;
+  line-height: 110px;
+  text-align: center;
+  margin-right: 2px;
+  gap: 100px;
+  justify-content: space-between;
+}
+
+/* sport part  */
+.sport {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  margin: 30px;
+  overflow: auto;
+
+}
+
+.header-shop {
+  padding-top: 100px;
+  padding-left: 25px;
+}
+
+.sport::-webkit-scrollbar-button {
+  width: 100%;
+}
+
+.ortho {
+  position: absolute;
+  top: 90%;
+  /* left: 50%; */
+  right: 70%;
+  transform: translate(-50%, -50%);
+  font-size: bold;
+  /* background-color: white; */
+  color: white;
+
+}
+
+.list {
+  position: relative;
+}
+
+
+/* shoe  */
+
+.classic {
+  display: flex;
+  /* max-width: 120px; */
+  /* border: 2px solid #ddd; */
+  overflow: auto;
+  gap: 50px;
+  justify-content: space-between;
+  border: transparent;
+}
+
+.list {
+  height: 400px;
+}
+
+.classic::-webkit-scrollbar-button {
+  width: 100%;
+}
+
+.classic h1 {
+  text-transform: uppercase;
+  text-align: center;
+  font-family: "Anton SC", sans-serif;
+  color: black;
+  font-size: 50px;
+
+}
+
+.header-shop {
+  padding-left: 25px;
+}
+
+/* member benefit  */
+
+.f1 {
+  display: flex;
+  overflow: auto;
+  gap: 50px;
+  justify-content: space-between;
+  margin: 30px;
+}
+
+.f1::-webkit-scrollbar-button {
+  width: 50%;
+}
+
+.header-member {
+  padding-top: 100px;
+  padding-left: 25px;
+  /* padding-right: 25px; */
+
+}
+
+.f3 {
+  position: absolute;
+  top: 90%;
+  /* left: 50%; */
+  left: 200px;
+  transform: translate(-50%, -50%);
+  font-size: bold;
+  /* background-color: white; */
+  color: white;
+
+}
+
+.f2 {
+  position: relative;
+}
+
+.f3 button {
+  border-radius: 30px;
+}
+
+.f4 {
+  line-height: 35px;
+}
+
+/* cards selection   */
+.card2 {
+  position: absolute;
+  top: 90%;
+  /* left: 50%; */
+  left: 200px;
+  transform: translate(-50%, -50%);
+  font-size: bold;
+  /* background-color: white; */
+  color: white;
+}
+
+.cards1 {
+  position: relative;
+  width: calc(33.3%-40px);
+  margin: 10px;
+}
+
+.cards2 {
+  position: relative;
+  width: calc(33.3%-40px);
+  margin: 10px;
+
+}
+
+.cards3 {
+  position: relative;
+  width: calc(33.3%-40px);
+  margin: 10px;
+}
+
+.cards {
+  /* display: flex; */
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* footer-one being  */
+
+.footer-one {
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  gap: 50px;
+  list-style-type: none;
+}
+
+.f4 {
+  list-style-type: none;
+  font-family: "Prompt", serif;
+  /* font-weight: bold;  */
+}
+
+.f5 {
+  list-style-type: none;
+}
+
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+footer {
+  /* background-color: #333; */
+  color: rgb(23, 21, 21);
+  padding: 20px;
+  background-color: white;
+  color: rgb(23, 21, 21);
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  /* background-color: gray; */
+  color: rgb(23, 21, 21);
+}
+
+.footer-section {
+  flex: 1 1 30%;
+  /* Adjusts to 30% width but is flexible */
+  margin: 10px;
+  /* background-color: gray; */
+}
+
+.footer-section h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: bolder;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+  text-decoration: none;
+  color: rgb(23, 21, 21);
+}
+
+.footer-section ul li a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  /* border-top: 1px solid #555; */
+  padding-top: 10px;
+}
+
+.footer-bottom a {
+  color: rgb(23, 21, 21);
+  text-decoration: none;
+
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+.jordan-shoe {
+  padding-top: 100px;
+  padding-left: 25px;
+}
+
+.latest {
+  padding-top: 100px;
+  padding-left: 25px;
+}
+
+.trending {
+  padding-top: 100px;
+  padding-left: 25px;
+  font-size: 50px;
+}
